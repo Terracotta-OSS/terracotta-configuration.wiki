@@ -1,0 +1,21 @@
+Welcome to the terracotta-configuration wiki!
+
+= Quickstart
+These sections describe the basics of the config file shape and contents as a starting point to visualize how it should appear.
+
+* Simple config sample (TODO)
+* Complex config sample (TODO)
+
+
+= Description of internals
+This section goes into greater detail describing the specifics of the config file sections.
+
+* https://github.com/Terracotta-OSS/terracotta-configuration/blob/master/tcconfig-schema/src/main/xsd/terracotta.xsd[Link to current XSD]
+* Explanation of sections (TODO)
+
+
+= Extension points for services
+Server plug-ins can further extend the server config's dialect within specific extension points.  These are described here.
+
+* Extended configuration objects (TODO)
+* Service provider configuration (TODO)
