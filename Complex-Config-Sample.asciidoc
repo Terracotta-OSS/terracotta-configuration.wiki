@@ -1,0 +1,54 @@
+This is an example of a more complex server configuration file.
+
+----
+<tc-config xmlns="http://www.terracotta.org/config" xmlns:in-memory-map="http://www.terracotta.org/config/in-memory-map">
+  <plugins>
+    <service><in-memory-map:map/></service>
+  </plugins>
+  <entities>
+    <entity>
+      <type>org.terracotta.entity.dumper.Dumper</type>
+      <name>testInformation</name>
+      <version>1</version>
+      <configuration>
+        <properties>
+          <foo>bar</foo>
+        </properties>
+      </configuration>
+    </entity>
+  </entities>
+  <tc-properties/>
+  <servers secure="false">
+    <server host="localhost" name="testServer0">
+      <logs>terracotta-kit-test/testServer0/logs</logs>
+      <tsa-port>19872</tsa-port>
+      <tsa-group-port>19873</tsa-group-port>
+    </server>
+    <server host="localhost" name="testServer1">
+      <logs>terracotta-kit-test/testServer1/logs</logs>
+      <tsa-port>19874</tsa-port>
+      <tsa-group-port>19875</tsa-group-port>
+    </server>
+    <client-reconnect-window>120</client-reconnect-window>
+  </servers>
+</tc-config>
+----
+
+This shows uses beyond the https://github.com/Terracotta-OSS/terracotta-configuration/wiki/Simple-Config-Sample[simpler config example], using service plug-ins, static entities, and defining a multi-server stripe (done to enable high availability).
+
+Key points:
+
+* The `in-memory-map` service plug-in defines and requires its own XML namespace
+* The `in-memory-map` service doesn't define any complex parsing but does implement a single element, so it can determine if it is enabled
+* A static entity of type `org.terracotta.entity.dumper.Dumper` is defined directly within the config.  Entities defined this way cannot be destroyed and cannot be explicitly created.
+** Type, name, and version are still required, as they would be with a programmatic creation
+** Configuration, in this case, uses `properties` which makes the data available as a `java.util.Properties` object
+* Two servers are defined, which means that this config describes a cluster which will support high availability
+** The servers need distinct names
+** The servers need distinct port configurations
+
+
+Additional notes and consequences:
+
+* The same config file is expected to be given to each server instance in the stripe.  The name given to each server, when invoked, will determine which `server` section it should read.
+* This means that the capabilities described by the config file are expected to be the same across all defined servers in the stripe.
