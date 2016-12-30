@@ -11,7 +11,7 @@ These sections describe the basics of the config file shape and contents as a st
 This section goes into greater detail describing the specifics of the config file sections.
 
 * https://github.com/Terracotta-OSS/terracotta-configuration/blob/master/tcconfig-schema/src/main/xsd/terracotta.xsd[Link to current XSD]
-* Explanation of sections (TODO)
+* https://github.com/Terracotta-OSS/terracotta-configuration/wiki/Explanation-of-Config-Sections[Explanation of sections]
 
 
 = Extension points for services
