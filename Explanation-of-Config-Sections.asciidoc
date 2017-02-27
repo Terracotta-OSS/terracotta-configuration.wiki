@@ -6,7 +6,7 @@ Note that detailed explanations of these sections can be found in https://github
 
 The `plugins` section is used be extensions to the capabilities of the servers within the config.  Generally, this is used to configure specific `service` elements which will map to `ServiceProvider` objects which can be used by entities.  This might include things like sizing or location information for an on-disk storage service, for example.
 
-Additionally, `config` elements can be provided to arbitrary configuration data which is exposed to all `ServiceProvider` instances, when they are initialized (via `PlatformConfiguration` argument).  This might be used to describe a global debug option or top-level directories which many services may want to share.
+Additionally, `config` elements can be used to provide arbitrary configuration data which is exposed to all `ServiceProvider` instances, when they are initialized (via `PlatformConfiguration` argument).  This might be used to describe a global debug option or top-level directories which many services may want to share.
 
 = Entities
 
