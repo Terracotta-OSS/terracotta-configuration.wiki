@@ -1,4 +1,8 @@
-Welcome to the terracotta-configuration wiki!
+= Introduction
+
+This project defines the config schema and parsing mechanism used by the Terracotta server.
+
+It depends on the https://github.com/Terracotta-OSS/terracotta-apis[Terracotta-apis] project, for some common types, but no other Terracotta-OSS project.
 
 = Quickstart
 These sections describe the basics of the config file shape and contents as a starting point to visualize how it should appear.
